@@ -1,0 +1,112 @@
+:root {
+  --bg-header: rgba(10, 17, 32, 0.92);
+  --neon-blue: #00d4ff;
+  --neon-glow: 0 0 12px rgba(0, 212, 255, 0.55);
+  --text-main: #f1f5f9;
+}
+
+/* Sticky Header */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 2rem;
+  background: var(--bg-header);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid var(--neon-blue);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  box-shadow: var(--neon-glow);
+  transition: padding 0.25s ease, box-shadow 0.25s ease;
+}
+
+.navbar.scrolled {
+  padding: 0.65rem 2rem;
+  box-shadow: 0 0 18px rgba(0, 212, 255, 0.8);
+}
+
+/* Left Brand Title */
+.brand-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--neon-blue);
+  text-decoration: none;
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.65);
+}
+
+/* Right Navigation Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.45rem 0.75rem;
+  border-radius: 6px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--neon-blue);
+  background: rgba(0, 212, 255, 0.1);
+}
+
+/* Login / Logout Button */
+.auth-btn {
+  padding: 0.5rem 1.15rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--neon-blue);
+  background: transparent;
+  border: 1.5px solid var(--neon-blue);
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.35);
+  transition: all 0.2s ease;
+}
+
+.auth-btn:hover {
+  background: var(--neon-blue);
+  color: #050911;
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.85);
+}
+
+.auth-btn.logged-in {
+  border-color: #f43f5e;
+  color: #fda4af;
+  box-shadow: 0 0 8px rgba(244, 63, 94, 0.35);
+}
+
+.auth-btn.logged-in:hover {
+  background: #f43f5e;
+  color: #fff;
+  box-shadow: 0 0 16px rgba(244, 63, 94, 0.8);
+}
+
+/* Responsive Header on Small Screens */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+}
