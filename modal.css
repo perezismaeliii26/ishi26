@@ -73,22 +73,22 @@ body {
   color: var(--neon-blue);
 }
 
-/* Sliding Track */
+/* Sliding Grid Track: each panel is 100% of .modal-card */
 .auth-slider {
-  display: flex;
-  align-items: flex-start;
-  width: 200%;
+  display: grid;
+  grid-template-columns: 100% 100%;
+  align-items: start;
+  width: 100%;
   transition: transform 0.38s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-/* Slide Left to Show Registration Form */
+/* Slide Left by 100% of modal width to reveal Registration Form */
 .auth-slider.slide-register {
-  transform: translateX(-50%);
+  transform: translateX(-100%);
 }
 
 .auth-panel {
-  flex: 0 0 50%;
-  width: 50%;
+  width: 100%;
   padding: 1.85rem;
 }
 
